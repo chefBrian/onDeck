@@ -25,8 +25,7 @@ keeps the investigation and the constraints.
 1. `windows/PORT_PLAN.md` — the master decomposition. Phases, porting map, cross-phase interface
    contracts, parity checklist, resolved decisions. **The interface contracts in there are binding**
    — later phases depend on those exact shapes.
-2. `CLAUDE.md` (repo root, **gitignored** via `C:/Users/brian/.gitignore_global:13` — it exists
-   locally but will not be on a fresh clone). Holds the gotchas the port must preserve.
+2. `CLAUDE.md` (repo root). Holds the gotchas the port must preserve.
 3. The Swift source for the phase you're on. **The Swift file named in each phase is the
    authoritative spec** — read it before writing anything.
 4. `windows/plans/*.md` — the executed phase plans (Phases 0–9). Each has a "Deviations" section
@@ -90,9 +89,8 @@ dotnet test windows/OnDeck.slnx 2>&1 | grep -E "Passed!|Failed!|error MSB"
 
 - **Never append `Co-Authored-By` or any AI-attribution trailer to commits.** Global rule.
 - Work is committed **directly to `main`**, no feature branch.
-- `CLAUDE.md` says "Don't build or deploy for the user". That is scoped to the **macOS Xcode app**
-  (it sits among the `xcodebuild` / `/Applications` commands). Running `dotnet build`/`test` for the
-  port is expected — TDD can't verify anything otherwise.
+- Building and testing to check changes is expected on both platforms; deploying is not (see
+  `CLAUDE.md`).
 - **Launching the built Windows app locally to verify is allowed; installing it is not.** Run it
   from `bin/Debug/net10.0-windows10.0.17763.0/onDeck.exe`. Phase 7b did this routinely and it is
   how both live bugs were found. Kill it again before the next build (§3).
